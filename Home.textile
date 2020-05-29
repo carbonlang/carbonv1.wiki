@@ -70,11 +70,11 @@ def f4(ptr : () -> () f) -> () // pass pointer to function since cannot pass fun
 h3. Pointers and arrays (ok)
 
 ```
-int[num] x => @ x = @ x[zero]
-ptr : int [] p
-p = @ x => @ x[zero]
-*p = *@ x => *@ x[zero] => x[zero]
-*(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
+int[num] x => x is name of array => @x = @x[0]
+ptr : int[num] p
+p = @x => @x[0]
+*p = *@x => *@x[0] => x[0]
+*(p + 1) = *(@x + 1) => *(@x[0] + 1) => *(@x[1]) => x[1]
 
 int[10] a
 int[10] b
