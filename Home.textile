@@ -59,10 +59,9 @@ ptr : int a
 ptr[num] : int a // array of pointers to int or array of integer pointers
 ptr : int[num] a // pointer to an array of int where num is the size of the array of int
 ptr[num2] : int[num1] a // array of pointers to array of int
-ptr z // generic pointer
 ptr : (int) -> (int) f2 = @f1 // function pointer
 (*f2)() // call a function using function pointer
-def f3(ptr : int[num] a) -> () { // pass pointer to array of integers since cannot pass arrays by value
+def f3(ptr : int[num] a) -> () { // pass pointer to array of integers
     (*a)[4] // access the array
 }
 def f4(ptr : () -> () f) -> () // pass pointer to function since cannot pass functions by value
