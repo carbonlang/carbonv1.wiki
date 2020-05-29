@@ -353,7 +353,6 @@ Logical operators : && (AND), || (OR), ! (NOT)
 Increament / Decrement : i++, i--
 Assignment operators : =, +=, -=, *=, /=, %=
 Type conversion : (new-type)x
-Ternary operator : ?:
 
 h3. Built-in functions / operators (ok)
 
