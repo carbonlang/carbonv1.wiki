@@ -268,9 +268,7 @@ if __ {
 
 h3. Ternary operator (ok)
 
-If condition is true, first expression is evaluated and becomes the result, if false the second expression is evaluated and becomes the result. Only one of two expressions is ever evaluated.
-
-[variable] = [condition] ? [if true] : [if false]
+Not implemented in this version
 
 h3. Switch statements (ok)
 
