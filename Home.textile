@@ -116,9 +116,7 @@ def f1(p1, p2) -> (r1, r2) {
 def f1(p1, p2) {
     ...
 }
-def f1(p1, p2) {
-    ...
-}
+
 def (p1, p2) -> (r1) {  // anonymous function
     ...
 }() // call anonymous function
@@ -126,7 +124,6 @@ def (p1, p2) -> (r1) {  // anonymous function
 ptr : (p1) -> (r1) f1 // function pointer
 f1 = @x1 // assign function pointer to point to another function
 (*f1)(a1) // function call using pointer
-
 def f1(ptr : (a1) -> (r1) f2) // function pointer as parameter
 ```
 
@@ -148,7 +145,6 @@ h3. Constants (ok)
 ```
 const int x
 const ptr : int x
-const ptr : const int x
 const ptr : const int x
 ```
 
