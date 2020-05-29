@@ -145,6 +145,7 @@ h3. Constants (ok)
 ```
 const int x
 const ptr : int x
+ptr : const int x
 const ptr : const int x
 ```
 
