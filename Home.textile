@@ -20,6 +20,7 @@ bool // 8 (uint8)
 (u)int // (depends on processor 32/64)
 (u)int(8|16|32|64)
 float(32|64|128)
+auto
 
 int var1, var2, ... = value
 ```
