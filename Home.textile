@@ -83,8 +83,8 @@ a = b // not permitted
 f1(a) // passing array as argument to function, pass by value, pass a copy of the array
 f1(@a) // passing pointer to the array, size pass separately
 
-f1(int[] x) // definition of function receiving a array as parameter ???
-f1(ptr : int[] x) // definition of function receiving a pointer to array as parameter ???
+f1(int[] x) // definition of function receiving a array as parameter (by copy) - variable length array
+f1(ptr : int[] x) // definition of function receiving a pointer to array as parameter (by reference)
 ```
 
 h3. New/Alloc/Calloc/Free (ok)
