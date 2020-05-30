@@ -155,12 +155,12 @@ int[num] arr // Arrays
 
 // When passed by value copy the values and access using "." and
 // when pass as pointer use ~> operator
-type struct Person {
+struct Person {
     age int
     ...
 }
 
-type enum Weekdays {
+enum Weekdays {
     SUNDAY = 1,
     MONDAY,
     ...
@@ -184,7 +184,7 @@ Person p2 = (
 
 // Option with associated values
 
-type option Result<T, E> {
+option Result<T, E> {
     T ok
     E err
 }
@@ -212,7 +212,7 @@ match r2 {
     case .err(string s) : ...
 }
 
-type option Result<T, E> {
+option Result<T, E> {
     ....
     int __selector // explicit size of selector
 }
@@ -511,7 +511,7 @@ h3. Attributes (ok)
 [Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
 
 [repr(unit8)]
-type enum Color
+enum Color
     Red
     Green
     Blue
@@ -564,7 +564,7 @@ Not permitted
 h3. Struct / Union / Enum methods (ok)
 
 ```
-type struct Person
+struct Person
     def sing(....) -> (....) // struct function defined within the struct
         this // pointer to the object
         *this // value of the object
@@ -668,7 +668,7 @@ calc<int, string>(10, "Hello")
 Generic types
 
 ```
-type struct Stack<T>
+struct Stack<T>
     T top
     ptr : T next
 ```
@@ -694,7 +694,7 @@ b.has_value()
 b.value()
 
 // internal representation
-type struct nullable<T>
+struct nullable<T>
     private bool hasValue
     internal T value
 ```
