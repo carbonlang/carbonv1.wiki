@@ -363,15 +363,17 @@ new(), alloc(), calloc(), free()
 h3. Namespaces (ok)
 
 ```
-ns m2
+ns m2 {
     ...
-
-ns m3 // nested module
-    ns c3
+}
+ns m3 { // nested module
+    ns c3 {
         ...
-
-ns linux.fs.ext4 // nested namespace
+    }
+}
+ns linux.fs.ext4 { // nested namespace
     ...
+}
 
 use m1.x1 // introduce a name in current declaration thus avoid need to qualify.
           // it can be a single identifier or a entire namespace.
@@ -651,7 +653,8 @@ h3. Error handling
 - segmentation fault and out of memory errors - null check and signal handlers
 - defer
 - die, panic, exit, etc
-- Result type
+- multiple returns
+- Option Result type
 
 h3. Safe navigation operator
 
@@ -741,66 +744,3 @@ h3. Pointers
 
 - Check for free() against malloc(), etc on all paths
 - No return allowed of pointers to local variables on stack that are destroyed on return
-
-h3. Pre-processor & macros (todo)
-
-#define - Substitutes a preprocessor macro.
-#undef - Undefines a preprocessor macro.
-#ifdef - Returns true if this macro is defined.
-#ifndef - Returns true if this macro is not defined.
-#if - Tests if a compile time condition is true.
-#else - The alternative for #if.
-#elseif - #else and #if in one statement.
-#end - Ends preprocessor conditional.
-#error - Prints error message on stderr.
-#pragma - Issues special commands to the compiler, using a standardized method.
-#macro - advance macros
-
-Stringize (#) Operator - converts a macro parameter into a string constant surrounded by quotes.
-#define message_for(a, b) printf(#a " and " #b " : are friends!\n") => Someone and None : are friends!
-
-Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
-#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
-
-__ LINE __, __ FILE __, __ DATE __, __ TIME __
-
-h3. Pending
-
-- traits -> library
-- infinity / nan library -> library
-- runtime reflection -> library
-- pre-processor and macros
-
-
-***
-
-
-USEFUL FEATURES :
-
-- V Ruby Infinity / NaN - library
-- V D bitops (signed and unsigned)
-- V D CTFE - Compile Time Function Evaluation
-- V Nim type conversion int32() -> use type functions : 5.to_float()
-- X Nim UFCS Uniform Function Call Syntax - x(a) => a.x() -> confusing
-- V Nim functions() that raise overflow and out of range exception
-- V Nim new
-- V Nim generics
-- V Annotations -> [DebugInfo(level = 3, color = "Red"|"Green"), Obsolete]
-- V Pragma directive -> Pre-processor
-- V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
-- V Type functions
-- V Global variables - not permitted
-- V Access function from global scope -> .main()
-- X Function chaining -> if return value matches parameters then can chain functions
-  x = a() => a().b() => a() \n .b()
-- V D traits (compile time) - internal compiler information at compile time
-- V Generics - space between operators is must
-- V packages, modules - golang -> modules have everything like versioning, makefiles, etc
-- V "type" word for structs, enum, union, option
-
-- Nim macro
-- Nim forward declaration - function / variables
-- Access modifiers
-- function as first class object
-- D – auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
-- module / ns / namespace
