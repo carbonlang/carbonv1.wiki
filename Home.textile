@@ -665,12 +665,14 @@ h3. Generics
 Generic functions
 
 ```
-def calc<T, V>(T t1, V t2)
+def calc<T, V>(T t1, V t2) {
     print(t1, t2)
+}
 
-def calc<char, char>(T t1, V v2)
+def calc<char, char>(T t1, V v2) {
     print("Template specialization")
     print(t1, t2)
+}
 
 calc<int, string>(10, "Hello")
 ```
@@ -678,9 +680,10 @@ calc<int, string>(10, "Hello")
 Generic types
 
 ```
-struct Stack<T>
+struct Stack<T> {
     T top
     ptr : T next
+}
 ```
 
 h3. Nullable types (ok)
