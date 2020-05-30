@@ -562,24 +562,6 @@ h3. Operator overloading (ok)
 
 Not permitted
 
-h3. Struct / Union / Enum methods (ok)
-
-```
-struct Person {
-    def sing(....) -> (....) { // struct function defined within the struct
-        this // pointer to the object
-        *this // value of the object
-    }
-}
-extend Person {
-    def sleep(....) -> (....) { // struct function defined outside of the struct
-        self // alias for dereference to pointer to the object -> pass by reference
-             // if literal is given then it copies the literal value -> pass by value
-             // self => *object_ptr
-    }
-}
-```
-
 h3. Type functions (ok)
 
 ```
@@ -593,6 +575,22 @@ extend int {
     def up!() -> () {
         self = 100 // ! in the end of the function name warns the programmer
                    // that function modifies the original data
+    }
+}
+
+// Function defined within the structure definition and outside
+struct Person {
+    ...
+    def sing(....) -> (....) { // struct function defined within the struct
+        this // pointer to the object
+        *this // value of the object
+    }
+}
+extend Person {
+    def sleep(....) -> (....) { // struct function defined outside of the struct
+        self // alias for dereference to pointer to the object -> pass by reference
+             // if literal is given then it copies the literal value -> pass by value
+             // self => *object_ptr
     }
 }
 ```
