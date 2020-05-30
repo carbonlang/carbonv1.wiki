@@ -526,14 +526,28 @@ h3. Zero values (ok)
 
 h3. Access modifiers (ok)
 
+- private and public (default)
+- applicable for global functions, types, variables, etc
+- not applicable to namespaces but applicable within namespaces
+global level
+- public (default, anyone can access)
+- private (access only within the same file / object file)
+namespace level
 - public (default, anyone can access)
 - private (access only within the same namespace and sub namespaces)
-- Applicable for function / namespaces variables / structure definition
 
 ```
+// global
 private def...
 private int ...
 private struct ...
+
+// namespace level
+ns math {
+    private def...
+    private int ...
+    private struct ...
+}
 ```
 
 h3. Miscellaneous (ok)
