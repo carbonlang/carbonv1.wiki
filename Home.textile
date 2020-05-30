@@ -485,8 +485,9 @@ str.sub(0, 4) // string methods
 h3. Assembly (ok)
 
 ```
-asm
+asm {
     mov %r1, 100
+}
 ```
 
 register prefix with %
@@ -564,30 +565,36 @@ Not permitted
 h3. Struct / Union / Enum methods (ok)
 
 ```
-struct Person
-    def sing(....) -> (....) // struct function defined within the struct
+struct Person {
+    def sing(....) -> (....) { // struct function defined within the struct
         this // pointer to the object
         *this // value of the object
-
-extend Person
-    def sleep(....) -> (....) // struct function defined outside of the struct
+    }
+}
+extend Person {
+    def sleep(....) -> (....) { // struct function defined outside of the struct
         self // alias for dereference to pointer to the object -> pass by reference
              // if literal is given then it copies the literal value -> pass by value
              // self => *object_ptr
+    }
+}
 ```
 
 h3. Type functions (ok)
 
 ```
-extend int
-    def sqrt() -> ()
+extend int {
+    def sqrt() -> () {
         self // alias for dereference to pointer to the object -> pass by reference
              // if literal is given then it copies the literal value -> pass by value
              // self => *object_ptr
              // return value can be used to chain functions
-    def up!() -> ()
+    }
+    def up!() -> () {
         self = 100 // ! in the end of the function name warns the programmer
                    // that function modifies the original data
+    }
+}
 ```
 - Can be basic or user defined type, struct, union, array ???
 
