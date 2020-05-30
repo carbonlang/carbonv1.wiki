@@ -564,7 +564,8 @@ Not permitted
 
 h3. Type functions (ok)
 
-The original variable is passed as pointer to the function and called 'this'.
+- The original variable is passed as pointer to the function and called 'this'.
+- Can be basic or user defined type, struct, etc (union, enum, option ?)
 
 ```
 // Function defined within the structure definition and outside
@@ -599,7 +600,6 @@ i.up!()
 100.sqrt() // compiler creates a temporary variable and passes the value to the function
 
 ```
-- Can be basic or user defined type, struct, union, array ???
 
 h3. Variable arguments (ok)
 
