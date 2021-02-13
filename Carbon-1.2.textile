@@ -1,4 +1,4 @@
-h3. Globals (ok)
+h3. Globals (FIXME)
 
 - Explicit global variables not allowed
 - Use namespace variables / constants
