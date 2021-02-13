@@ -148,7 +148,7 @@ ptr : const int x
 const ptr : const int x
 ```
 
-h3. Composite datatypes - Array, Struct, Enum, Union, Option (ok)
+h3. Composite datatypes - Array, Struct, Enum, Union, Option (FIXME)
 
 ```
 int[num] arr // Arrays
