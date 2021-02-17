@@ -1,14 +1,14 @@
 h3. Globals (FIXME)
 
-- Explicit global variables not allowed
-- Use namespace variables / constants
-- Only functions and type definitions allowed in global scope
+- Global variables allowed
+- Prefix with $
 
 ```
-ns global {
-    int counter
-    const int PI = 3.14
+int $a = 10
+def .. {
+  $a = 100
 }
+
 ```
 
 h3. Basic datatypes (ok)
