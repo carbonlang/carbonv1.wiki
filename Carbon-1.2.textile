@@ -148,7 +148,7 @@ ptr : const int x
 const ptr : const int x
 ```
 
-h3. Composite datatypes - Array, Struct, Enum, Union, Option (FIXME)
+h3. Composite datatypes - Array, Struct, Enum, Union (ok)
 
 ```
 int[num] arr // Arrays
@@ -181,43 +181,7 @@ Person p2 = (
     age : 34,
     ...
 )
-
-// Option with associated values
-
-option Result<T, E> {
-    T ok
-    E err
-}
-
-Result<int, string> r1
-Result<(int, float), string> r2  // tuple
-
-r1.ok = 0
-r2.err = (0, 3.14)
-
-// can access only through match statements
-
-match r1 {
-    .ok : r = .ok
-    .err : s = .err
-}
-
-match calc() {
-    case .ok(int r) : ...
-    case .err(string s) : ...
-}
-
-match r2 {
-    case .ok((int x, float y)) : ... // tuple
-    case .err(string s) : ...
-}
-
-option Result<T, E> {
-    ....
-    int __selector // explicit size of selector
-}
 ```
-There is a special option with "None" value
 
 h3. Structures and pointers (ok)
 
@@ -229,7 +193,7 @@ p1~>name
 h3. Generic pointer (ok)
 
 ```
-ptr : gen z // It can point to any address, no need of type cast.
+ptr : void z // It can point to any address, no need of type cast.
 ```
 
 h3. Custom datatype (ok)
@@ -514,10 +478,11 @@ h3. Attributes (ok)
 [Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
 
 [repr(unit8)]
-enum Color
+enum Color {
     Red
     Green
     Blue
+}
 ```
 
 h3. Zero values (ok)
@@ -581,7 +546,7 @@ Not permitted
 h3. Type functions (FIXME)
 
 - The original variable is passed as pointer to the function and called 'this'.
-- Can be basic or user defined type, struct, etc (union, enum, option ?)
+- Can be basic or user defined type, struct, etc (union, enum ?)
 
 ```
 // Function defined within the structure definition and outside
@@ -642,10 +607,6 @@ struct
 enum
 union
 
-h3. Extensions (FIXME)
-
-- Only add functions for struct and other types
-
 h3. Error handling
 
 - overflow / underflow / divide by zero can be checked using macros
@@ -654,7 +615,6 @@ h3. Error handling
 - defer
 - die, panic, exit, etc
 - multiple returns
-- Option Result type (FIXME)
 
 h3. Safe navigation operator
 
