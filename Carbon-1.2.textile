@@ -358,7 +358,7 @@ ns m2 = m1.x1.c1 // rename a namespace, scope rules apply
 - Global variables and constants not permitted, use a namespace called "global"
 - If you want to access a function in global scope then prepend it with a "."
 
-h3. Imports (Libraries / Source files) (FIXME)
+h3. Imports (Libraries / Source files) (ok)
 
 Import libraries
 
@@ -543,7 +543,7 @@ h3. Operator overloading (ok)
 
 Not permitted
 
-h3. Type functions (FIXME)
+h3. Type functions (ok)
 
 - The original variable is passed as pointer to the function and called 'this'.
 - Can be basic or user defined type, struct, etc (union, enum ?)
