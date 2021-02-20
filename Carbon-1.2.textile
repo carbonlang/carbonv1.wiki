@@ -1,4 +1,4 @@
-h3. Globals (FIXME)
+h3. Globals (ok)
 
 - Global variables allowed
 - Prefix with $
