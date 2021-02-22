@@ -2,12 +2,13 @@ h3. Globals (ok)
 
 - Global variables allowed
 - Declare and access like normal variables
-- If want to specify use scope in case of conflict global.variable
+- In case of conflict with local variable use global.variable
 
 ```
 int a = 10
 def .. {
-  global.a = 100
+  global.a = 100 // both are allowed
+  a = 100
 }
 
 ```
@@ -343,7 +344,7 @@ ns linux.fs.ext4 { // nested namespace
 use m1.x1 // introduce a name in current declaration thus avoid need to qualify.
           // it can be a single identifier or a entire namespace.
 
-.main() // acccess function from global scope
+global.main() // acccess function from global scope
 
 ns m2 = m1.x1.c1 // rename a namespace, scope rules apply
 ```
