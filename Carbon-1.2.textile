@@ -1,7 +1,8 @@
 h3. Globals (ok)
 
 - Global variables allowed
-- Prefix with $
+- Declare and access like normal variables
+- If want to specify use scope in case of conflict global.variable
 
 ```
 int $a = 10
