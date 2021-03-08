@@ -7,7 +7,7 @@ h3. Globals (ok)
 ```
 int a = 10
 def .. {
-  global.a = 100 // both are allowed
+  global::a = 100 // both are allowed
   a = 100
 }
 
@@ -337,16 +337,21 @@ ns m3 { // nested module
         ...
     }
 }
-ns linux.fs.ext4 { // nested namespace
+ns linux::fs::ext4 { // nested namespace
     ...
 }
 
-use m1.x1 // introduce a name in current declaration thus avoid need to qualify.
+use m1::x1 // introduce a name in current declaration thus avoid need to qualify.
           // it can be a single identifier or a entire namespace.
 
-global.main() // acccess function from global scope
+global::main() // acccess function from global scope
 
-ns m2 = m1.x1.c1 // rename a namespace, scope rules apply
+ns m2 = m1::x1::c1 // rename a namespace, scope rules apply
+
+// use namespace
+
+linux::fs::ext4.format()
+
 ```
 
 - Executable program has one main() function in global scope where the execution begins
